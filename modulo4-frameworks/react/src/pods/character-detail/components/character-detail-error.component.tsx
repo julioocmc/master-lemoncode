@@ -1,19 +1,19 @@
-import { Link } from "react-router";
-import { ErrorMessage } from "#common/components";
-import { ROUTES } from "#core/router";
+import { Link } from 'react-router';
+import { ErrorMessage } from '#common/components';
 
 interface Props {
   message: string;
+  backTo: string;
 }
 
 export const CharacterDetailError = (props: Props) => {
-  const { message } = props;
+  const { message, backTo } = props;
 
   return (
     <div className="flex flex-col items-start gap-4">
       <ErrorMessage message={message} />
 
-      <Link className="btn btn-primary" to={ROUTES.CHARACTERS}>
+      <Link className="btn btn-primary" to={backTo}>
         Volver al listado
       </Link>
     </div>

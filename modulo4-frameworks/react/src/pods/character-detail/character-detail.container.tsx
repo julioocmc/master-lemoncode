@@ -1,27 +1,28 @@
-import React from "react";
-import { Spinner } from "#common/components";
-import { getCharacter } from "./api";
-import { CharacterDetailComponent } from "./character-detail.component";
-import { mapCharacterDetailFromApiToVm } from "./character-detail.mapper";
-import type { CharacterDetail } from "./character-detail.vm";
-import { CharacterDetailError } from "./components";
+import React from 'react';
+import { Spinner } from '#common/components';
+import { getCharacter } from './api';
+import { CharacterDetailComponent } from './character-detail.component';
+import { mapCharacterDetailFromApiToVm } from './character-detail.mapper';
+import type { CharacterDetail } from './character-detail.vm';
+import { CharacterDetailError } from './components';
 
 interface Props {
   id: string;
+  backTo: string;
 }
 
 export const CharacterDetailContainer = (props: Props) => {
-  const { id } = props;
+  const { id, backTo } = props;
   const [character, setCharacter] = React.useState<CharacterDetail | null>(
     null,
   );
   const [isLoading, setIsLoading] = React.useState(true);
-  const [error, setError] = React.useState("");
+  const [error, setError] = React.useState('');
 
   React.useEffect(() => {
     const loadCharacter = () => {
       setIsLoading(true);
-      setError("");
+      setError('');
 
       getCharacter(id)
         .then((character) =>
@@ -39,12 +40,12 @@ export const CharacterDetailContainer = (props: Props) => {
   }
 
   if (error) {
-    return <CharacterDetailError message={error} />;
+    return <CharacterDetailError message={error} backTo={backTo} />;
   }
 
   if (!character) {
     return null;
   }
 
-  return <CharacterDetailComponent character={character} />;
+  return <CharacterDetailComponent character={character} backTo={backTo} />;
 };

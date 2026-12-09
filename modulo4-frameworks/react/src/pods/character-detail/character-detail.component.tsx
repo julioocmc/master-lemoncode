@@ -1,18 +1,19 @@
-import { Link, generatePath } from "react-router";
-import { ROUTES } from "#core/router";
-import type { CharacterDetail } from "./character-detail.vm";
-import { EpisodeTable } from "./components";
+import { Link, generatePath } from 'react-router';
+import { ROUTES } from '#core/router';
+import type { CharacterDetail } from './character-detail.vm';
+import { EpisodeTable } from './components';
 
 interface Props {
   character: CharacterDetail;
+  backTo: string;
 }
 
 export const CharacterDetailComponent = (props: Props) => {
-  const { character } = props;
+  const { character, backTo } = props;
 
   return (
     <div className="flex flex-col gap-6">
-      <Link className="btn btn-ghost w-fit" to={ROUTES.CHARACTERS}>
+      <Link className="btn btn-ghost w-fit" to={backTo}>
         ← Volver al listado
       </Link>
 

@@ -1,4 +1,4 @@
-export type CharacterStatus = "Alive" | "Dead" | "unknown";
+export type CharacterStatus = 'Alive' | 'Dead' | 'unknown';
 
 export interface Character {
   id: number;
@@ -6,4 +6,9 @@ export interface Character {
   status: CharacterStatus;
   species: string;
   image: string;
+}
+
+export interface CharacterPage {
+  characters: Character[];
+  totalPages: number;
 }
