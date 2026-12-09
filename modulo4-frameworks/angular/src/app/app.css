@@ -1,0 +1,23 @@
+nav {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+nav a {
+  text-decoration: none;
+  color: #555;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+nav a.active {
+  background: #1976d2;
+  color: white;
+}
+
+main {
+  padding: 1.5rem;
+  max-width: 800px;
+}

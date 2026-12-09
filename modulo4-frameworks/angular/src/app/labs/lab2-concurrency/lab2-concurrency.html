@@ -1,0 +1,19 @@
+<h2>Lab 2 · Matriz de concurrencia</h2>
+
+<p>Pulsa varias veces seguidas cada botón (por ejemplo 3 clics) y mira el registro.</p>
+
+<div class="buttons">
+  <button (click)="click('concatMap')">concatMap</button>
+  <button (click)="click('mergeMap')">mergeMap</button>
+  <button (click)="click('switchMap')">switchMap</button>
+  <button (click)="click('exhaustMap')">exhaustMap</button>
+  <button class="clear" (click)="clear()">Limpiar registro</button>
+</div>
+
+<ul class="log">
+  @for (line of logs(); track $index) {
+    <li>{{ line }}</li>
+  } @empty {
+    <li>Todavía no hay actividad.</li>
+  }
+</ul>

@@ -1,0 +1,26 @@
+<h2>Lab 1 · Búsqueda predictiva</h2>
+
+<input
+  type="search"
+  [formControl]="searchControl"
+  placeholder="Busca repositorios de GitHub (mín. 3 letras)"
+/>
+
+@if (loading()) {
+  <p>Buscando…</p>
+}
+
+@if (results$ | async; as results) {
+  @if (results.length) {
+    <ul>
+      @for (repo of results; track repo.id) {
+        <li>
+          <a [href]="repo.html_url" target="_blank" rel="noreferrer">{{ repo.full_name }}</a>
+          · ⭐ {{ repo.stargazers_count }}
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>Sin resultados</p>
+  }
+}
