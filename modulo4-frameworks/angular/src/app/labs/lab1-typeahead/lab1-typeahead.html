@@ -7,7 +7,7 @@
 />
 
 @if (loading()) {
-  <p>Buscando…</p>
+  <p class="loader"><span class="spinner"></span> Buscando…</p>
 }
 
 @if (results$ | async; as results) {

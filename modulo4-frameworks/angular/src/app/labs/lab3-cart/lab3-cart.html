@@ -1,1 +1,28 @@
-<p>lab3-cart works!</p>
+<h2>Lab 3 · Carrito</h2>
+
+<h3>Productos</h3>
+<ul>
+  @for (product of products; track product.id) {
+    <li>
+      {{ product.name }} · {{ product.price | currency: 'EUR' }}
+      <button (click)="add(product)">Añadir</button>
+    </li>
+  }
+</ul>
+
+<h3>Tu carrito</h3>
+<ul>
+  @for (item of cart.items$ | async; track item.id) {
+    <li>
+      {{ item.name }} × {{ item.quantity }}
+      <button class="secondary" (click)="cart.removeItem(item.id)">Quitar</button>
+    </li>
+  } @empty {
+    <li>El carrito está vacío.</li>
+  }
+</ul>
+
+<p>Artículos: {{ cart.totalCount$ | async }}</p>
+<p>Total: {{ cart.totalPrice$ | async | currency: 'EUR' }}</p>
+
+<button class="secondary" (click)="cart.clear()">Vaciar carrito</button>

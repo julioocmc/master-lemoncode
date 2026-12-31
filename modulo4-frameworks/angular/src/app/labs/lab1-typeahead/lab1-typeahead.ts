@@ -39,9 +39,9 @@ export class Lab1Typeahead {
 
   readonly results$: Observable<Repo[]> = this.searchControl.valueChanges.pipe(
     map((term) => term.trim()),
-    filter((term) => term.length >= 3),
     debounceTime(300),
     distinctUntilChanged(),
+    filter((term) => term.length >= 3),
     tap(() => this.loading.set(true)),
     switchMap((term) =>
       this.http

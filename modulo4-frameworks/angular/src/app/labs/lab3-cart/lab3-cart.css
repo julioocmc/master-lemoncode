@@ -1,0 +1,14 @@
+li {
+  margin: 0.4rem 0;
+}
+
+button {
+  margin-left: 0.5rem;
+  cursor: pointer;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
